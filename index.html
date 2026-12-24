@@ -4,7 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rana Printing - Katalog Undangan Modern</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="image" href="img/hero-bg.webp">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@800&display=swap" rel="stylesheet">
     <style>
         :root {
             --pink: #d94f91;
@@ -113,6 +116,7 @@
             box-shadow: 8px 8px 17px #d8c3cd, -8px -8px 17px #fff7fb;
             transition:transform .22s ease, box-shadow .22s ease;
         }
+        .card { content-visibility:auto; contain-intrinsic-size:auto 680px; }
         .card:hover { transform:translateY(-4px); box-shadow: 11px 11px 21px #d3bec8, -9px -9px 20px #fff9fc; }
         .card-img-wrapper {
             position:relative; margin: 11px 11px 0; width: calc(100% - 22px); padding-top: calc(100% - 22px);
@@ -121,7 +125,7 @@
         }
         .card-img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:17px; transition:transform .4s ease; }
         .card:hover .card-img { transform:scale(1.05); }
-        .zoom-hint { position:absolute; bottom:8px; right:8px; background:rgba(0,0,0,.45); color:#fff; font-size:.65rem; padding:3px 7px; border-radius:6px; backdrop-filter:blur(3px); pointer-events:none; }
+        .zoom-hint { position:absolute; bottom:8px; right:8px; background:rgba(0,0,0,.52); color:#fff; font-size:.65rem; padding:3px 7px; border-radius:6px; pointer-events:none; }
         
         .card-info { padding:17px 19px 19px; display:flex; flex-direction:column; flex-grow:1; }
         .card-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
@@ -173,7 +177,7 @@
             position:fixed; z-index:1000; bottom:16px; left:50%; transform:translateX(-50%);
             width:calc(100% - 24px); max-width:670px; max-height:88vh; overflow-y:auto;
             display:none; padding:20px; border:1px solid rgba(255,255,255,.8); border-radius:24px;
-            background:rgba(242,226,233,.97); backdrop-filter:blur(16px);
+            background:rgba(242,226,233,.97); 
             box-shadow: 12px 12px 28px rgba(157,119,139,.28), -8px -8px 20px rgba(255,247,251,.9); animation:slideUp .28s ease-out;
         }
         @keyframes slideUp { from { transform:translate(-50%,20px); opacity:0; } to { transform:translate(-50%,0); opacity:1; } }
@@ -252,7 +256,7 @@
             border-radius: 0;
             box-shadow: none;
             color: #5b1736;
-            background: #f9dce9 url("img/hero bg.png") center center / cover no-repeat;
+            background: #f9dce9 url("img/hero-bg.webp") center center / cover no-repeat;
             display: flex;
             align-items: stretch;
         }
@@ -452,7 +456,7 @@
                         rgba(255,239,247,.97) 0%,
                         rgba(255,239,247,.92) 48%,
                         rgba(255,239,247,.48) 100%),
-                    url("img/hero bg.png");
+                    url("img/hero-bg.webp");
                 background-size: auto 100%;
                 background-position: 61% center;
                 background-repeat: no-repeat;
@@ -565,7 +569,7 @@
         <div class="hero-inner">
             <div class="hero-top">
                 <div class="brand-lockup">
-                    <img src="img/logo.png" alt="Logo Rana Printing" class="hero-logo" onerror="this.style.display='none'">
+                    <img src="img/logo.webp" width="860" height="295" fetchpriority="high" alt="Logo Rana Printing" class="hero-logo" onerror="this.style.display='none'">
                 </div>
                 <div class="hero-tag">Cetak Undangan<br>Elegan & Berkesan</div>
             </div>
@@ -748,7 +752,7 @@
             card.innerHTML = `
                 <div class="card-img-wrapper" onclick="openLightbox('${gambar}')">
                     ${overlayHtml}
-                    <img src="${gambar}" alt="${kode}" class="card-img" onerror="this.src='https://via.placeholder.com/300/fce7f3/e6007e?text=${kode}'">
+                    <img src="img/thumb/${kode}.webp" alt="${kode}" class="card-img" width="640" height="640" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${gambar}'">
                     <span class="zoom-hint">🔍 Klik perbesar</span>
                 </div>
                 <div class="card-info">
@@ -759,13 +763,13 @@
                     
                     <div class="form-group">
                         <label>Jumlah (Kelipatan 100)</label>
-                        <input type="number" id="qty-${id}" class="input-style" placeholder="100, 200, 300..." min="100" step="100" oninput="hitung('${id}', ${harga1}, ${harga2})" ${inputDisabled}>
+                        <input type="number" id="qty-${id}" class="input-style" placeholder="100, 200, 300..." min="100" step="100" oninput="hitung('${id}', ${harga1}, ${harga2})" onchange="sinkron('${id}', '${kode}')" ${inputDisabled}>
                         <div id="val-tip-${id}" class="validation-tip">⚠️ Masukkan kelipatan 100 (Min. 100)</div>
                     </div>
                     
                     <div class="form-group">
                         <label>Varian Cetak</label>
-                        <select id="var-${id}" class="select-style" onchange="hitung('${id}', ${harga1}, ${harga2})" ${inputDisabled}>
+                        <select id="var-${id}" class="select-style" onchange="hitung('${id}', ${harga1}, ${harga2}); sinkron('${id}', '${kode}')" ${inputDisabled}>
                             <option value="polos">Tanpa Foto</option>
                             <option value="foto1">+1 Foto (+Rp 300)</option>
                             <option value="foto2">+2 Foto (+Rp 500)</option>
@@ -815,6 +819,13 @@
             document.getElementById(`total-${id}`).innerText = `Rp ${total.toLocaleString('id-ID')}`;
 
             return { qty, varian, finalPrice, total };
+        }
+
+        function sinkron(id, kode) {
+            if (!activeOrder || activeOrder.kode !== kode) return;
+            const qty = Number(document.getElementById(`qty-${id}`).value);
+            if (qty >= 100 && qty % 100 === 0) pilih(id, kode);
+            else batalPilihan();
         }
 
         function pilih(id, kode) {
@@ -930,17 +941,17 @@
                 return; 
             }
 
-            const text = `Halo Rana Printing, saya mau pesan undangan:%0A%0A` +
-                         `*KODE DESAIN: ${activeOrder.kode}*%0A` +
-                         `Jumlah: ${activeOrder.qty} pcs%0A` +
-                         `Varian: ${activeOrder.varian}%0A` +
-                         `Harga Satuan: Rp ${activeOrder.satuan.toLocaleString('id-ID')}%0A` +
-                         `*TOTAL: Rp ${activeOrder.total.toLocaleString('id-ID')}*%0A%0A` +
-                         `*DATA REDAKSI UNDANGAN:*%0A${encodeURIComponent(redaksi)}%0A%0A` +
-                         `*Bonus Otomatis:* Free Plastik, Free Stiker Label, Free Ketik Nama Tamu.%0A%0A` +
+            const text = `Halo Rana Printing, saya mau pesan undangan:\n\n` +
+                         `*KODE DESAIN: ${activeOrder.kode}*\n` +
+                         `Jumlah: ${activeOrder.qty} pcs\n` +
+                         `Varian: ${activeOrder.varian}\n` +
+                         `Harga Satuan: Rp ${activeOrder.satuan.toLocaleString('id-ID')}\n` +
+                         `*TOTAL: Rp ${activeOrder.total.toLocaleString('id-ID')}*\n\n` +
+                         `*DATA REDAKSI UNDANGAN:*\n${redaksi}\n\n` +
+                         `*Bonus Otomatis:* Free Plastik, Free Stiker Label, Free Ketik Nama Tamu.\n\n` +
                          `Mohon diproses. Terima kasih!`;
             
-            window.open(`https://wa.me/6281354637634?text=${text}`, '_blank');
+            window.open(`https://wa.me/6281354637634?text=${encodeURIComponent(text)}`, '_blank');
         }
 
         /* LIGHTBOX FUNCTIONALITY */
